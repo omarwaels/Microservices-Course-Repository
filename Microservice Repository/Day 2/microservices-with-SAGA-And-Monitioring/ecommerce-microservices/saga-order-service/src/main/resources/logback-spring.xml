@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Pull Spring properties into Logback context -->
+    <springProperty name="APP_NAME"  source="spring.application.name" defaultValue="unknown-app"/>
+    <springProperty name="LOKI_URL"  source="loki.url"                defaultValue="http://loki:3100"/>
+
+    <!-- ── Console appender with trace context ────────────────────────────── -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [${APP_NAME}] [traceId=%X{traceId:-}] [spanId=%X{spanId:-}] [%thread] %cyan(%logger{40}) - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!-- ── Loki appender – pushes logs to Grafana Loki ───────────────────── -->
+    <appender name="LOKI" class="com.github.loki4j.logback.Loki4jAppender">
+        <http>
+            <url>${LOKI_URL}/loki/api/v1/push</url>
+            <!-- Timeout so a slow/absent Loki does not block the service -->
+            <connectTimeout>5000</connectTimeout>
+            <requestTimeout>10000</requestTimeout>
+        </http>
+        <format>
+            <label>
+                <!--
+                  Labels become Loki stream selectors – keep low cardinality.
+                  'app' matches the Grafana datasource traceToLogs config above.
+                -->
+                <pattern>app=${APP_NAME},host=${HOSTNAME:-localhost},level=%level</pattern>
+                <readMarkers>true</readMarkers>
+            </label>
+            <message>
+                <!--
+                  traceId / spanId come from Micrometer Tracing MDC keys set by
+                  the Brave bridge – they correlate logs with Tempo traces.
+                -->
+                <pattern>
+                    level=%level logger=%logger{40} traceId=%X{traceId:-} spanId=%X{spanId:-} thread=%thread | %msg%n
+                </pattern>
+            </message>
+            <sortByTime>true</sortByTime>
+        </format>
+        <!-- Drop log lines when the internal batch queue is full (back-pressure) -->
+        <dropRatioOnFull>0</dropRatioOnFull>
+    </appender>
+
+    <!-- ── Async wrapper so Loki I/O never blocks the request thread ─────── -->
+    <appender name="ASYNC_LOKI" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="LOKI"/>
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <!-- Reduce noise from Eureka and Spring internals -->
+    <logger name="com.netflix.eureka"          level="WARN"/>
+    <logger name="com.netflix.discovery"       level="WARN"/>
+    <logger name="org.springframework.cloud"   level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ASYNC_LOKI"/>
+    </root>
+
+</configuration>

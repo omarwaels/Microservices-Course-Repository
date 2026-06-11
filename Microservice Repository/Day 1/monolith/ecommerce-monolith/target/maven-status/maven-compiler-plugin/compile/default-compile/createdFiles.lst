@@ -1,0 +1,17 @@
+com/example/ecommerce/controller/RecommendationController.class
+com/example/ecommerce/service/RecommendationService.class
+com/example/ecommerce/service/OrderService.class
+com/example/ecommerce/controller/CatalogController.class
+com/example/ecommerce/entity/Order.class
+com/example/ecommerce/service/PaymentService.class
+com/example/ecommerce/controller/OrderController.class
+com/example/ecommerce/service/CatalogService.class
+com/example/ecommerce/repository/OrderRepository.class
+com/example/ecommerce/entity/Product.class
+com/example/ecommerce/repository/CartRepository.class
+com/example/ecommerce/service/CartService.class
+com/example/ecommerce/entity/OrderItem.class
+com/example/ecommerce/repository/ProductRepository.class
+com/example/ecommerce/entity/Cart.class
+com/example/ecommerce/EcommerceMonolithApplication.class
+com/example/ecommerce/controller/CartController.class

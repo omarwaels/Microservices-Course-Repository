@@ -1,0 +1,17 @@
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/repository/ProductRepository.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/repository/OrderRepository.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/service/CatalogService.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/entity/Product.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/controller/CartController.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/EcommerceMonolithApplication.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/service/CartService.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/service/RecommendationService.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/service/OrderService.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/entity/Cart.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/entity/OrderItem.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/entity/Order.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/controller/CatalogController.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/controller/RecommendationController.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/repository/CartRepository.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/controller/OrderController.java
+/home/ITI/Desktop/ITI/FirstDay/Repos/monolith/ecommerce-monolith/src/main/java/com/example/ecommerce/service/PaymentService.java

@@ -1,0 +1,35 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'ecommerce-local'
+
+scrape_configs:
+
+  - job_name: 'saga-order-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['saga-order-service:8091']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+
+  - job_name: 'saga-payment-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['saga-payment-service:8093']
+
+  - job_name: 'saga-inventory-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['saga-inventory-service:8092']
+
+  - job_name: 'api-gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway:8080']
+
+  - job_name: 'discovery-server'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['discovery-server:8761']
